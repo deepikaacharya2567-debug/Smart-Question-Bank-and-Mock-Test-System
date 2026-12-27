@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Question Bank | SmartQBank</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #1e293b;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        /* HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #243b70;
+        }
+
+        .back-btn {
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background: #3730a3;
+        }
+
+        /* INTRO */
+
+        .intro {
+            background: linear-gradient(120deg, #4f46e5, #2563eb);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            line-height: 1.7;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .search-box form {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto auto;
+            gap: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dbe1ea;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            border-color: #4f46e5;
+        }
+
+        .search-btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .reset-btn {
+            background: #e2e8f0;
+            color: #334155;
+            text-decoration: none;
+            padding: 13px 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* CATEGORY */
+
+        .category {
+            width: 100%;
+            margin-bottom: 35px;
+            padding: 0;
+        }
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            border-left: 5px solid #4f46e5;
+            padding: 8px 0 8px 13px;
+        }
+
+        .category-title h2 {
+            font-size: 21px;
+            color: #243b70;
+        }
+
+        .question-count {
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /* QUESTION CARD */
+
+        .question-card {
+            display: block;
+            width: 100%;
+            background: white;
+            padding: 22px;
+            margin: 0 0 15px 0;
+            border-radius: 12px;
+            border: 1px solid #edf0f5;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.035);
+            transition: 0.2s;
+            text-align: left;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+        }
+
+        /* QUESTION NUMBER */
+
+        .question-top {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            margin: 0 0 14px 0;
+            padding: 0;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .question-number {
+            color: #4f46e5;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-block;
+        }
+
+        .question-type {
+            background: #eef2ff;
+            color: #4338ca;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* QUESTION TEXT */
+
+        .question-text {
+            display: block;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #334155;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            text-align: left;
+        }
+
+        /* QUESTION INFORMATION */
+
+        .question-info {
+            width: 100%;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #edf0f5;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* EMPTY MESSAGE */
+
+        .empty {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            color: #64748b;
+            border-radius: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+            .search-box form {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                padding: 20px 12px;
+            }
+
+            .search-box form {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .intro {
+                padding: 22px;
+            }
+
+            .question-card {
+                padding: 17px;
+            }
+
+            .category-title h2 {
+                font-size: 17px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>📚 Question Bank</h1>
+
+        <a href="{% url 'dashboard' %}" class="back-btn">
+            ← Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- INTRO -->
+
+    <div class="intro">
+
+        <h2>Smart Question Bank</h2>
+
+        <p>
+            Find and practice your academic questions easily.
+            Explore Important, Short, Long and Descriptive Questions
+            according to your semester and subject.
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTER -->
+
+    <div class="search-box">
+
+        <form method="GET">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="🔍 Search questions or categories..."
+                value="{{ search_query }}"
+            >
+
+            <select name="semester">
+
+                <option value="">All Semesters</option>
+
+                {% for semester in semesters %}
+
+                <option value="{{ semester.id }}"
+                    {% if selected_semester == semester.id|stringformat:"s" %}
+                        selected
+                    {% endif %}>
+
+                    {{ semester.name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <select name="subject">
+
+                <option value="">All Subjects</option>
+
+                {% for subject in subjects %}
+
+                <option value="{{ subject.id }}"
+                    {% if selected_subject == subject.id|stringformat:"s" %}
+                        selected
+                    {% endif %}>
+
+                    {{ subject.name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <button type="submit" class="search-btn">
+                Search
+            </button>
+
+            <a href="{% url 'question_bank' %}" class="reset-btn">
+                Reset
+            </a>
+
+        </form>
+
+    </div>
+
+
+    <!-- QUESTIONS -->
+
+    {% for category in question_categories %}
+
+    <div class="category">
+
+        <div class="category-title">
+
+            <h2>{{ category.name }}</h2>
+
+            <span class="question-count">
+                {{ category.questions|length }} Questions
+            </span>
+
+        </div>
+
+
+        {% for question in category.questions %}
+
+        <div class="question-card">
+
+            <div class="question-top">
+
+                <span class="question-number">
+                    Question {{ forloop.counter }}.
+                </span>
+
+                <span class="question-type">
+                    {{ category.name }}
+                </span>
+
+            </div>
+
+
+            <div class="question-text">{{ question.question_text }}</div>
+
+
+            <div class="question-info">
+
+                📖 {{ question.subject.name }}
+
+                &nbsp; | &nbsp;
+
+                📅
+
+                {% if question.year %}
+                    {{ question.year }}
+                {% else %}
+                    Year not specified
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty">
+            No questions available in this category.
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
+

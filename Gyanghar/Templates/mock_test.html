@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Test | SmartQBank</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #1e293b;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+        }
+
+        .timer {
+            background: #4f46e5;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .info {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .subject-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .subject-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .subject-card p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .subject-btn {
+            display: inline-block;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+        }
+
+        .subject-btn:hover {
+            background: #3730a3;
+        }
+
+        .question-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .question-card h3 {
+            font-size: 17px;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .option {
+            display: block;
+            padding: 13px 15px;
+            background: #f5f7fb;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #eef2ff;
+            border-color: #4f46e5;
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        .submit-btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #4f46e5;
+            margin-top: 20px;
+        }
+
+        .empty {
+            background: white;
+            padding: 45px;
+            text-align: center;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>📝 Mock Test</h1>
+
+        {% if questions %}
+        <div class="timer">
+            ⏱ Time: <span id="timer">15:00</span>
+        </div>
+        {% endif %}
+    </div>
+
+
+    {% if not selected_subject %}
+
+        <div class="info">
+            <span><strong>Student:</strong> {{ request.user.username }}</span>
+            <span><strong>Select a Subject:</strong></span>
+        </div>
+
+        {% for subject in subjects %}
+
+            <div class="subject-card">
+                <h2>{{ subject.name }}</h2>
+                <p>Choose this subject to start your mock test.</p>
+
+                <a class="subject-btn"
+                   href="{% url 'mock_test' %}?subject={{ subject.id }}">
+                    Start Mock Test →
+                </a>
+            </div>
+
+        {% empty %}
+
+            <div class="empty">
+                <h2>No Subjects Available</h2>
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        {% if questions %}
+
+            <div class="info">
+                <span><strong>Student:</strong> {{ request.user.username }}</span>
+                <span><strong>Total Questions:</strong> {{ questions|length }}</span>
+                <span><strong>Time:</strong> 15 Minutes</span>
+            </div>
+
+            <form method="POST" id="mockTestForm">
+
+                {% csrf_token %}
+
+                <input type="hidden" name="subject"
+                       value="{{ selected_subject }}">
+
+                {% for q in questions %}
+
+                    <div class="question-card">
+
+                        <h3>
+                            Q{{ forloop.counter }}. {{ q.question_text }}
+                        </h3>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="question_{{ q.id }}"
+                                   value="A">
+                            A. {{ q.option_a }}
+                        </label>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="question_{{ q.id }}"
+                                   value="B">
+                            B. {{ q.option_b }}
+                        </label>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="question_{{ q.id }}"
+                                   value="C">
+                            C. {{ q.option_c }}
+                        </label>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="question_{{ q.id }}"
+                                   value="D">
+                            D. {{ q.option_d }}
+                        </label>
+
+                    </div>
+
+                {% endfor %}
+
+                <button type="submit"
+                        class="submit-btn"
+                        onclick="return confirm('Are you sure you want to submit your test?')">
+                    Submit Test
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <div class="empty">
+                <h2>📭 No Questions Available</h2>
+                <p>No MCQs have been added for this subject yet.</p>
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'dashboard' %}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+
+<script>
+
+    let timeLeft = 15 * 60;
+
+    const timerDisplay = document.getElementById("timer");
+    const testForm = document.getElementById("mockTestForm");
+
+    if (testForm && timerDisplay) {
+
+        const countdown = setInterval(function() {
+
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+
+            timerDisplay.textContent =
+                String(minutes).padStart(2, '0') + ":" +
+                String(seconds).padStart(2, '0');
+
+            if (timeLeft <= 0) {
+
+                clearInterval(countdown);
+
+                alert("Time is over! Your test will be submitted.");
+
+                testForm.submit();
+
+            }
+
+            timeLeft--;
+
+        }, 1000);
+
+    }
+
+</script>
+
+</body>
+</html>

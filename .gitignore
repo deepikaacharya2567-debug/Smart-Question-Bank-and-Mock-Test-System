@@ -1,0 +1,20 @@
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+SQBMS/
+venv/
+env/
+
+# Database - keep private for now
+db.sqlite3
+
+# Secret environment files
+.env
+.env.*
+
+# Django generated files
+staticfiles/
+media/
